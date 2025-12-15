@@ -62,12 +62,27 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
+- [ ] T004 Setup data persistence layer (if needed)
+- [ ] T005 [P] Implement authentication/authorization framework (if needed)
+- [ ] T006 [P] Setup routing and navigation structure
 - [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
+- [ ] T008 Configure comprehensive error handling and logging infrastructure (no personal data in logs)
 - [ ] T009 Setup environment configuration management
+- [ ] T010 [P] Implement local encrypted storage for personal data
+- [ ] T011 [P] Ensure all network communication uses TLS 1.3+ only
+- [ ] T012 [P] Setup localization framework (i18n) and externalize strings
+- [ ] T013 [P] Implement theme system with dark mode support
+- [ ] T014 [P] Setup accessibility testing framework and WCAG validation
+- [ ] T015 Implement consent management system with versioning
+- [ ] T016 Implement password protection system for sensitive information
+- [ ] T017 Create data viewing/deletion/export infrastructure
+- [ ] T018 [P] Configure offline support / local storage strategy
+- [ ] T019 [P] Configure mobile-first UI framework for Android/iOS
+- [ ] T020 [P] Implement network connectivity detection and user notification
+- [ ] T021 [P] Setup MVVM architecture (Models, Views, ViewModels)
+- [ ] T022 [P] Implement Repository pattern for data access abstraction
+- [ ] T023 [P] Configure dependency injection framework
+- [ ] T024 [P] Establish Clean Architecture layer boundaries (presentation/business/data)
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -81,19 +96,89 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
 
-> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+> **AI-Agent Testing Workflow (Constitution VII):**
+>
+> 1. Design interfaces/abstractions
+> 2. Design test scenarios based on business spec (list scenarios, not code)
+> 3. **HUMAN APPROVAL GATE** - Present test scenarios for approval (business logic perspective)
+> 4. Write interfaces/contracts
+> 5. Implement test code based on approved scenarios
+> 6. Implement business logic
+> 7. Ensure zero compile/lint/info issues
+> 8. Run tests and resolve failures per decision tree (tests may NOT be modified without approval)
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T025 [P] [US1] Design interfaces/abstractions for [feature]
+- [ ] T026 [P] [US1] Design test scenarios for [feature] (document expected behaviors)
+- [ ] T027 [US1] **GATE: Human approval of test scenarios required (business logic validation)**
+- [ ] T028 [P] [US1] Write interfaces/contracts in [appropriate location]
+- [ ] T029 [P] [US1] Implement test code based on approved scenarios (first-class code quality)
+- [ ] T030 [P] [US1] Contract tests for [endpoints/interfaces]
+- [ ] T031 [P] [US1] Integration tests for [user journeys]
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T032 [P] [US1] Create [Entity1] model/class (SOLID principles)
+- [ ] T033 [P] [US1] Create [Entity2] model/class (SOLID principles)
+- [ ] T034 [P] [US1] Implement Repository for [Entity] (abstraction-first)
+- [ ] T035 [P] [US1] Implement ViewModel for [Feature] (MVVM pattern)
+- [ ] T036 [US1] Implement [Service/Controller] following Clean Architecture
+- [ ] T037 [US1] Implement [feature/endpoint] with dependency injection
+- [ ] T038 [US1] Add input validation and error handling
+- [ ] T039 [US1] Add code comments explaining WHY (business rationale, non-obvious decisions)
+- [ ] T040 [US1] **GATE: Verify NO issue numbers or task IDs in code/comments**
+- [ ] T041 [US1] **GATE: Ensure zero compile/lint/info issues**
+- [ ] T042 [US1] Run tests and resolve failures (tests may NOT be modified without approval)
+
+### Privacy & Consent for User Story 1 (if handles personal data)
+
+- [ ] T043 [US1] Verify NO advertising included in feature
+- [ ] T044 [US1] Implement local encrypted storage for personal data
+- [ ] T045 [US1] Ensure network transmission uses TLS 1.3+ OR manual encryption before sending
+- [ ] T046 [US1] Implement password protection for sensitive information (per business spec scope)
+- [ ] T047 [US1] Implement consent dialog with clear purpose/duration/sharing explanation
+- [ ] T048 [US1] Store consent record with timestamp and version
+- [ ] T049 [US1] Implement data viewing capability for user's own data
+- [ ] T050 [US1] Implement data export in portable formats (JSON, CSV)
+- [ ] T051 [US1] Implement secure deletion with immediate effect
+- [ ] T052 [US1] Add consent withdrawal mechanism
+- [ ] T053 [US1] If analytics used, allow user to review data before sending and explain what/why/benefit
+- [ ] T054 [US1] **GATE: Verify sensitive personal information is NEVER logged**
+
+### Accessibility for User Story 1 (all UI features)
+
+- [ ] T055 [P] [US1] Review all text for non-judgmental language (Constitution I)
+- [ ] T056 [P] [US1] Ensure touch targets ≥44×44pt / 48×48dp
+- [ ] T057 [P] [US1] Add screen reader labels and semantic markup
+- [ ] T058 [P] [US1] Implement keyboard navigation with focus indicators
+- [ ] T059 [P] [US1] Test with high contrast mode and dark theme
+- [ ] T060 [P] [US1] Verify critical functions accessible within ≤2 taps
+- [ ] T061 [US1] Run automated WCAG 2.2 AA compliance check
+
+### Localization & Theming for User Story 1
+
+- [ ] T062 [P] [US1] Externalize all user-facing strings to locale files
+- [ ] T063 [P] [US1] Test UI with RTL language
+- [ ] T064 [P] [US1] Apply theme system to all UI components
+- [ ] T065 [P] [US1] Verify locale-aware date/time/number formatting
+
+### Error Resilience for User Story 1
+
+- [ ] T066 [P] [US1] Implement comprehensive error handling (no crashes)
+- [ ] T067 [P] [US1] Add input validation at all boundaries
+- [ ] T068 [P] [US1] Create supportive, actionable error messages
+- [ ] T069 [P] [US1] Implement graceful degradation for offline/errors
+- [ ] T070 [US1] **GATE: Verify NO sensitive personal information is logged anywhere**
+
+### Mobile-First for User Story 1
+
+- [ ] T071 [P] [US1] Design for mobile touch interfaces (Android/iOS primary)
+- [ ] T072 [P] [US1] Test on range of mobile screen sizes
+- [ ] T073 [P] [US1] Verify portrait/landscape rotation support
+- [ ] T074 [P] [US1] Optimize for mobile constraints (battery, bandwidth)
+- [ ] T075 [P] [US1] Implement network connectivity detection and user notifications
+- [ ] T076 [P] [US1] Replace infinite spinners with clear status updates
+- [ ] T077 [P] [US1] Optimize communication efficiency for low bandwidth
+- [ ] T078 [US1] Test on real mobile devices (not just emulators)
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 

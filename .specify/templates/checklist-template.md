@@ -16,9 +16,100 @@
   - Technical context from plan.md
   - Implementation details from tasks.md
   
+  For HelpButton project, always include Constitution compliance checks.
+  
   DO NOT keep these sample items in the generated checklist file.
   ============================================================================
 -->
+
+## Constitution Compliance (Always Include)
+
+### Non-Judgmental Language & Inclusive Design
+
+- [ ] CHK001 All user-facing text reviewed for non-judgmental language
+- [ ] CHK002 No terms implying failure, inadequacy, or judgment
+- [ ] CHK003 Multiple ways provided to describe emotions/states
+- [ ] CHK004 Person-first language used (unless identity-first known)
+- [ ] CHK005 Design supports diverse cognitive styles (ADHD, autism spectrum, etc.)
+
+### Privacy First & Explicit Consent
+
+- [ ] CHK006 NO advertising included (monetizing mental health prohibited)
+- [ ] CHK007 Personal data stored locally in encrypted form
+- [ ] CHK008 Network transmission uses TLS 1.3+ OR data manually encrypted before sending
+- [ ] CHK009 Sensitive personal information protected by password (per business spec)
+- [ ] CHK010 Data collection minimized to explicit user-requested functionality
+- [ ] CHK011 Clear, specific consent obtained before any data collection
+- [ ] CHK012 Consent includes: purpose, duration, sharing, withdrawal method
+- [ ] CHK013 All consent grants stored with timestamp and version
+- [ ] CHK014 Third-party data consent obtained from all parties
+- [ ] CHK015 If analytics used, user can review data before sending
+- [ ] CHK016 Analytics explicitly details what's tracked, why, and user benefit
+- [ ] CHK017 **GATE: Verified sensitive personal information is NEVER logged**
+
+### Transparency & User Control
+
+- [ ] CHK018 Users can view all stored data about themselves
+- [ ] CHK020 Users can delete any or all data at any time
+- [ ] CHK021 Data practices clearly documented in user-facing help/privacy docs
+- [ ] CHK022 No dark patterns making privacy choices harder
+- [ ] CHK023 Analytics tracking (if any) explicitly disclosed with opt-out
+
+### Zero-Friction Accessibility
+
+- [ ] CHK024 Critical functions accessible within ≤2 taps/clicks
+- [ ] CHK025 WCAG 2.2 Level AA compliance verified
+- [ ] CHK026 Screen reader tested with semantic markup/native components
+- [ ] CHK027 Keyboard navigation functional for all features
+- [ ] CHK028 Touch targets ≥44×44pt (iOS) / 48×48dp (Android)
+- [ ] CHK029 High contrast mode and dark mode supported
+- [ ] CHK030 Core features work offline
+
+### Localization & Personalization
+
+- [ ] CHK031 All user-facing strings externalized for translation
+- [ ] CHK032 RTL language support tested
+- [ ] CHK033 Locale-aware formatting (dates, times, numbers)
+- [ ] CHK034 Theme customization functional
+- [ ] CHK035 Dark mode properly implemented
+
+### Framework Best Practices & Testing
+
+- [ ] CHK036 Code follows platform/framework conventions
+- [ ] CHK037 **SOLID principles verified**: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion
+- [ ] CHK038 **Opinionated Architecture verified**: MVVM, Repository Pattern, Abstraction-First, Clean Architecture
+- [ ] CHK039 **Comments explain WHY only** (never HOW/WHAT) - business rationale, non-obvious decisions
+- [ ] CHK040 **NO issue numbers, user story IDs, or task identifiers in code/comments**
+- [ ] CHK041 Interfaces/abstractions designed before implementation
+- [ ] CHK042 Test scenarios documented based on business spec
+- [ ] CHK043 Test scenarios approved by human at step 2 (business logic validation)
+- [ ] CHK044 **Test code is first-class**: same quality standards as production (SOLID, naming, documentation)
+- [ ] CHK045 Zero compile/lint/info issues before running tests
+- [ ] CHK046 Tests may not be modified without human approval
+- [ ] CHK047 Privacy controls have 100% test coverage
+- [ ] CHK048 Accessibility tests included (automated + manual)
+- [ ] CHK049 No secrets in code or version control
+- [ ] CHK050 Dependencies scanned for security issues
+
+### Error Resilience & Robustness
+
+- [ ] CHK051 Comprehensive error handling (no crashes)
+- [ ] CHK052 Input validation at all boundaries
+- [ ] CHK053 Error messages non-technical, supportive, actionable
+- [ ] CHK054 Graceful degradation when dependencies unavailable
+- [ ] CHK055 **GATE: NO sensitive personal information in error logs**
+
+### Mobile-First Design
+
+- [ ] CHK056 Designed for mobile touch interfaces first (Android/iOS)
+- [ ] CHK057 Tested on range of mobile screen sizes
+- [ ] CHK058 Supports device rotation (portrait/landscape)
+- [ ] CHK059 Optimized for mobile constraints (battery, bandwidth)
+- [ ] CHK060 Network connectivity issues clearly communicated to user
+- [ ] CHK061 No infinite spinners - clear status updates provided
+- [ ] CHK062 Communication optimized for low bandwidth
+- [ ] CHK063 Tested on real mobile devices (not just emulators)
+- [ ] CHK064 Respects system font size and accessibility settings
 
 ## [Category 1]
 

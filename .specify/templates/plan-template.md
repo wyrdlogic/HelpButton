@@ -31,7 +31,20 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Verify compliance with HelpButton Constitution (`.specify/memory/constitution.md`):
+
+- [ ] **Non-Judgmental Language**: All user-facing text uses affirming, supportive language
+- [ ] **Privacy First**: No advertising; local-first encrypted storage; password protection for sensitive data
+- [ ] **Transparency**: Users can view/delete/export data; analytics explicitly disclosed and reviewable before sending
+- [ ] **Zero-Friction Accessibility**: Critical functions ≤2 taps; WCAG 2.2 AA compliance; offline support
+- [ ] **Localization & Theming**: Strings externalized; RTL/theme/personalization support planned
+- [ ] **Code Documentation Standards**: Comments explain WHY only (never HOW/WHAT); no issue/task references in code
+- [ ] **Internationalization**: Cultural sensitivity; locale-aware formatting; user customization
+- [ ] **AI-Agent Testing**: Test scenarios designed and approved (step 2) before implementation; test code is first-class
+- [ ] **Framework Best Practices**: SOLID principles mandatory; idiomatic code; secure practices
+- [ ] **Opinionated Architecture**: MVVM, Repository Pattern, Abstraction-First, Clean Architecture mandatory
+- [ ] **Error Resilience**: Comprehensive error handling; no crashes; NEVER log sensitive data
+- [ ] **Mobile-First**: Designed for Android/iOS; notify users of poor connectivity; efficient communication
 
 ## Project Structure
 
@@ -93,12 +106,3 @@ ios/ or android/
 
 **Structure Decision**: [Document the selected structure and reference the real
 directories captured above]
-
-## Complexity Tracking
-
-> **Fill ONLY if Constitution Check has violations that must be justified**
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
