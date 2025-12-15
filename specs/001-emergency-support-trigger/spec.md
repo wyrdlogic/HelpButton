@@ -25,6 +25,11 @@
 - Q: How should contact confirm actual connection has been established (FR-024)? → A: Both B and C - either side can indicate connection. Contact can reply "CONNECTED" via SMS after successfully reaching user, OR user can manually mark contact as "in contact" in their app. Flexibility for both parties.
 - Q: Should User Story 3 acceptance scenarios be updated to match SMS keyword implementation? → A: Yes - update all scenario language from "taps" to "replies with keyword" for accuracy. Ensures user stories reflect actual implementation mechanism.
 - Q: What phone number should SMS messages be sent from? → A: User's own phone number. Personal and familiar to contacts, leverages device SMS capabilities. May require alternative keyword routing mechanism (polling user's SMS or web-based acknowledgment portal linked in SMS).
+- Q: How should app-to-app communication work when both parties have the app? → A: Direct device-to-device communication (no server dependency for data exchange). Falls back to SMS if direct connection unavailable.
+
+### Architectural Constraints
+
+- **Serverless Architecture with Guaranteed Baseline**: Application must work without backend server dependency. SMS and phone calls via carrier network provide baseline that always works. When both user and contact have app installed, enhanced features available (instant status updates, location sharing, richer coordination) via direct device-to-device communication. Core emergency trigger always works via SMS regardless of enhanced features availability.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -39,10 +44,11 @@ A user in a stable mental state sets up emergency contacts who will be notified 
 **Acceptance Scenarios**:
 
 1. **Given** user opens app for first time, **When** they begin setup, **Then** they can add contact name, phone/email, and send invitation
-2. **Given** contact receives invitation, **When** they open invite link, **Then** they can accept and choose notification methods (SMS) and contact methods (Call/SMS/Video)
+2. **Given** contact receives invitation SMS, **When** they reply "ACCEPT" via SMS, **Then** user sees contact marked as "Accepted" and can configure notification/contact preferences
 3. **Given** contact accepts invitation, **When** acceptance completes, **Then** user sees contact marked as "Active" with their chosen methods displayed
-4. **Given** user wants to add multiple contacts, **When** they complete adding each one, **Then** each contact goes through independent invitation/acceptance flow
-5. **Given** contact declines invitation, **When** decline is registered, **Then** user sees contact marked as "Declined" with option to re-invite
+4. **Given** contact optionally installs app and signs in, **When** app detects mutual connection, **Then** user sees enhanced indicator (e.g., "App enabled") and app-to-app features become available
+5. **Given** user wants to add multiple contacts, **When** they complete adding each one, **Then** each contact goes through independent invitation/acceptance flow
+6. **Given** contact declines invitation, **When** decline is registered, **Then** user sees contact marked as "Declined" with option to re-invite
 
 ---
 
@@ -65,19 +71,20 @@ User in crisis opens app and presses single button to immediately notify all eme
 
 ### User Story 3 - Emergency Contact Status Tracking (Priority: P2)
 
-After triggering emergency, user sees real-time updates as contacts acknowledge, connect, or become unavailable. Provides reassurance that help is coming without requiring action.
+After triggering emergency, user sees updates as contacts acknowledge, connect, or become unavailable. Provides reassurance that help is coming without requiring action. Status updates delivered via app-to-app sync when available, SMS keywords otherwise.
 
 **Why this priority**: Enhances P2 by providing reassurance and visibility but emergency notification works without it. Status tracking reduces anxiety during crisis.
 
-**Independent Test**: Can be tested independently by triggering emergency (P2 complete) and observing as contacts acknowledge via notification. Delivers peace of mind that someone is responding.
+**Independent Test**: Can be tested independently by triggering emergency (P2 complete) and observing as contacts acknowledge. Delivers peace of mind that someone is responding.
 
 **Acceptance Scenarios**:
 
-1. **Given** emergency triggered, **When** contact replies with "SEEN", **Then** user sees contact status change from "🔔 Notified" to "👀 Seen"
-2. **Given** contact acknowledged, **When** contact replies with "REACHING", **Then** user sees contact status change to "📞 Connecting" with method shown (e.g., "Emily is calling")
-3. **Given** contact is unavailable, **When** contact replies with "UNAVAILABLE", **Then** user sees "Peter is unavailable" without guilt language
-4. **Given** contact makes actual connection, **When** contact replies with "CONNECTED" or user manually marks contact as in-contact, **Then** user sees "✅ In contact" with method and reassurance text "You're not alone. Someone is with you."
-5. **Given** no contacts have responded, **When** status screen displayed, **Then** only passive reassurance shown (no "no one responded" language, no countdown timers)
+1. **Given** emergency triggered and contact has app, **When** contact opens app and taps acknowledgment, **Then** user sees instant status update via app-to-app sync (e.g., "🔔 Notified" → "👀 Seen")
+2. **Given** emergency triggered and contact has no app, **When** contact replies via SMS with "SEEN", **Then** user sees status update when app polls SMS inbox or user refreshes
+3. **Given** contact acknowledged, **When** contact indicates reaching out (via app or SMS "REACHING"), **Then** user sees status change to "📞 Connecting" with method shown (e.g., "Emily is calling")
+4. **Given** contact is unavailable, **When** contact indicates unavailability (via app or SMS "UNAVAILABLE"), **Then** user sees "Peter is unavailable" without guilt language
+5. **Given** contact makes actual connection, **When** contact confirms (via app or SMS "CONNECTED") or user manually marks contact as in-contact, **Then** user sees "✅ In contact" with reassurance text "You're not alone. Someone is with you."
+6. **Given** no contacts have responded, **When** status screen displayed, **Then** only passive reassurance shown (no "no one responded" language, no countdown timers)
 
 ---
 
@@ -118,19 +125,20 @@ User can customize emergency button text, color, and icon to make it personally 
 
 ### User Story 6 - Mutual Contact Visibility and Coordination (Priority: P3)
 
-User can allow emergency contacts to see each other during active requests, enabling coordination without duplicate calls. Requires consent from both user and each contact.
+User can allow emergency contacts to see each other during active requests, enabling coordination without duplicate calls. Requires consent from both user and each contact. Uses app-to-app sync when contacts have app installed, SMS broadcast otherwise.
 
 **Why this priority**: Improves coordination for complex emergencies but not required for basic crisis support. Can be added after core features work.
 
-**Independent Test**: Can be tested by enabling mutual visibility in settings, triggering emergency (P2), and verifying contacts can see each other's status. Delivers coordination capability without affecting basic trigger.
+**Independent Test**: Can be tested by enabling mutual visibility in settings, triggering emergency (P2), and verifying contacts receive mutual visibility info. Delivers coordination capability without affecting basic trigger.
 
 **Acceptance Scenarios**:
 
 1. **Given** user in settings, **When** they toggle "Allow my emergency contacts to see each other during an active request", **Then** feature is enabled for future requests
-2. **Given** mutual visibility enabled, **When** user sends emergency invitations, **Then** each contact is asked to opt into being visible to other contacts
-3. **Given** contact accepts visibility, **When** emergency triggered, **Then** consenting contacts can see who else was notified, their current engagement state, and their contact details (name, phone/email)
-4. **Given** emergency active with visibility, **When** one contact is reaching out, **Then** other contacts see "Emily is calling" and can coordinate via their own channels (phone/SMS) to prevent duplicates
-5. **Given** mutual visibility enabled, **When** no emergency active, **Then** contacts cannot see each other (visibility only during active requests)
+2. **Given** mutual visibility enabled, **When** user sends emergency invitations, **Then** each contact is asked to consent to visibility (via app if installed, SMS reply "CONSENT"/"NOCONSENT" otherwise)
+3. **Given** contact accepts visibility and has app, **When** emergency triggered, **Then** contact sees real-time list in app of other notified contacts with names, phone numbers, and current status
+4. **Given** contact accepts visibility without app, **When** emergency triggered, **Then** contact receives SMS listing other notified contacts with names and phone numbers
+5. **Given** emergency active with visibility, **When** contact status changes, **Then** app users see instant updates, SMS-only contacts receive periodic SMS updates with current coordination status
+6. **Given** mutual visibility enabled, **When** no emergency active, **Then** contacts receive no information about each other (visibility only during active requests)
 
 ---
 
@@ -167,15 +175,15 @@ User optionally provides emergency numbers (medical, police, family) during setu
 
 - **FR-001**: System MUST allow user to add emergency contacts with name and contact information (phone/email)
 - **FR-002**: System MUST allow user to select invitation delivery method (SMS if phone provided, email if email provided, user chooses if both provided)
-- **FR-003**: System MUST allow contact to accept invitation and choose notification method (SMS)
-- **FR-004**: System MUST allow contact to choose contact methods to reach user (phone call/SMS/video call)
+- **FR-003**: System MUST allow contact to accept invitation via SMS reply ("ACCEPT"), then user configures notification and contact methods in app based on contact's available info
+- **FR-004**: System MUST allow user to configure contact methods for reaching user (phone call/SMS/video call) based on accepted contact's information
 - **FR-005**: System MUST display full-screen single button on home screen with no other UI elements (post-setup)
 - **FR-006**: System MUST trigger emergency notification immediately upon button press (single tap by default)
-- **FR-007**: System MUST send notifications to all active emergency contacts via their chosen methods without delay or confirmation
+- **FR-007**: System MUST send notifications to all active emergency contacts using tiered delivery: push notification (Tier 3) if contact has app, followed immediately by SMS (Tier 1) to ensure delivery; contacts without app receive SMS only
 - **FR-008**: System MUST display status screen after trigger showing "Your people have been notified" and per-contact status
 - **FR-009**: System MUST support per-contact status indicators (⏳ Pending, 🔔 Notified, 👀 Seen, 📞 Connecting, ✅ In contact)
-- **FR-010**: System MUST allow contacts to acknowledge via SMS keyword replies: "SEEN" (I've seen this), "REACHING" (I'm reaching out now), "UNAVAILABLE" (I'm unavailable — finding help), "CONNECTED" (I've made contact with them)
-- **FR-011**: System MUST update user's status screen in real-time as contacts acknowledge
+- **FR-010**: System MUST allow contacts to acknowledge emergency via multiple methods: (a) app-to-app instant acknowledgment if contact has app installed (Tier 2), (b) SMS keyword replies ("SEEN", "REACHING", "UNAVAILABLE", "CONNECTED") included in emergency SMS (Tier 1 fallback)
+- **FR-011**: System MUST sync status updates via app-to-app data connection when available (instant updates); fall back to polling device SMS inbox for keyword replies if contact doesn't have app; allow manual status updates as final fallback
 - **FR-012**: System MUST hide cancel option for first 5 seconds after trigger
 - **FR-013**: System MUST require ≥40 character message when user cancels emergency request
 - **FR-014**: System MUST send cancellation message to all contacts as follow-up (original alert not revoked); if contact hasn't seen original notification, send both together
@@ -183,8 +191,8 @@ User optionally provides emergency numbers (medical, police, family) during setu
 - **FR-016**: System MUST allow user to customize button text, color, and optional icon
 - **FR-017**: System MUST support optional long-press activation (2s/3s/5s durations, disabled by default)
 - **FR-018**: System MUST allow user to toggle mutual contact visibility during active requests
-- **FR-019**: System MUST require per-contact consent for visibility to other contacts
-- **FR-020**: System MUST show contacts who else was notified, their status, and their contact details (name, phone/email) when mutual visibility enabled
+- **FR-019**: System MUST require per-contact consent for visibility to other contacts (via app UI if installed, SMS reply "CONSENT"/"NOCONSENT" otherwise)
+- **FR-020**: System MUST share mutual visibility via app-to-app sync (real-time contact list with live status updates) when contacts have app; fall back to SMS broadcast (periodic updates with contact names/numbers/status) for contacts without app
 - **FR-021**: System MUST restrict mutual visibility to active emergency periods only
 - **FR-022**: System MUST allow user to optionally provide escalation information during setup (all fields optional)
 - **FR-023**: System MUST show escalation information to contacts during active emergency framed as guidance
@@ -197,13 +205,16 @@ User optionally provides emergency numbers (medical, police, family) during setu
 - **FR-030**: System MUST allow user to manually mark emergency request as resolved (no automatic resolution)
 - **FR-031**: System MUST validate escalation information phone number fields using basic format validation without geographic restrictions
 - **FR-032**: System MUST allow user to manually update individual contact status to "in contact" when connection is established
-- **FR-033**: System MUST send SMS messages (invitations, emergency notifications, cancellations) from user's phone number using device SMS capabilities
+- **FR-033**: System MUST send SMS messages (invitations, emergency notifications, cancellations) from user's phone number using device SMS capabilities; include keyword instructions and full context (user name, timestamp, escalation info if provided)
+- **FR-035**: System MUST automatically detect acknowledgment keywords when technically possible; degrade gracefully to manual status updates if automatic detection unavailable
+- **FR-036**: System MUST enable instant status updates, location sharing, and coordination features when both user and contact have app installed via direct device-to-device communication (no server dependency); fall back to SMS-based updates if direct connection unavailable
+- **FR-037**: System MUST send push notifications (Tier 3) to contacts with app installed for instant wake-up; always follow with SMS (Tier 1) to guarantee delivery regardless of push notification success
 
 ### Privacy & Consent Requirements *(mandatory for features handling personal data)*
 
 - **PC-001**: System MUST NOT store personal data unless user explicitly requests storage (emergency contacts require explicit opt-in)
 - **PC-002**: Personal data MUST be stored locally on device in encrypted form
-- **PC-003**: Network transmission MUST use encrypted channels (TLS 1.3+)
+- **PC-003**: Network transmission MUST use strong encryption
 - **PC-004**: System MUST obtain clear, specific consent before collecting contact information
 - **PC-005**: Consent MUST include: purpose (emergency notification), duration (until revoked), sharing details (only with chosen emergency contacts), and withdrawal method
 - **PC-006**: Users MUST be able to view all stored data about themselves at any time
@@ -243,6 +254,26 @@ User optionally provides emergency numbers (medical, police, family) during setu
 - **Emergency Request**: Triggered support request. Attributes: request ID, user ID, trigger timestamp, status (active/cancelled/resolved), cancellation message (if cancelled), per-contact delivery/acknowledgment status
 - **Consent Record**: Explicit consent grant from emergency contact. Attributes: contact ID, consent timestamp, consent version, exact text shown, chosen notification/contact methods, revocation timestamp (if revoked)
 - **Status Update**: Contact acknowledgment during active request. Attributes: contact ID, request ID, update timestamp, status type (seen/connecting/unavailable/in-contact), method used (call/SMS/video)
+
+## Assumptions *(optional)*
+
+### Infrastructure & Dependencies
+
+- **Communication Reliability Strategy**:
+  - **Baseline (Always Works)**: SMS via carrier network + direct phone calls. Zero server dependency. Emergency SMS includes acknowledgment keyword instructions. App automatically detects keyword replies when possible.
+  - **Enhanced Features (When Available)**: When both user and contact have app installed, direct device-to-device communication enables instant status updates, location sharing, and richer coordination. Falls back to SMS if unavailable.
+  - **Instant Notifications (Optional)**: Platform push notifications wake contact's app immediately when installed, always backed by SMS guarantee.
+  - **Guarantee**: Core emergency trigger always works via SMS/calls regardless of enhanced features.
+  
+- **Graceful Degradation**: Enhanced features fall back to baseline. If direct device connection fails, SMS keywords work. If push notifications fail, SMS still delivers. If automatic keyword detection unavailable, manual status updates work. Emergency trigger always succeeds via baseline SMS/calls.
+
+- **No App Installation Required for Contacts**: Contacts without app receive SMS notifications with keyword instructions and respond via SMS reply or direct call. Contacts with app get enhanced experience (instant updates, push notifications, richer UI) but all features work without app.
+
+- **Data Storage**: All data stored locally encrypted on device. Optional: when device-to-device connection established, ephemeral data sync for active emergencies only. No persistent cloud storage.
+
+- **Invitation Acceptance Flow**: Contact receives invitation SMS, replies "ACCEPT" to confirm consent. User configures preferences in app. If contact installs app later, mutual connection detected automatically and enhanced features activate.
+
+- **App-to-App Connection Discovery**: When contact installs app after accepting invitation, apps automatically detect mutual presence and enable enhanced features. SMS remains fallback.
 
 ## Success Criteria *(mandatory)*
 
